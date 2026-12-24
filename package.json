@@ -1,0 +1,17 @@
+{
+  "name": "likeistika",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ликеистика — каталог образовательных лекций, книг и статей",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

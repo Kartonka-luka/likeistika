@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ликеистика — Образование для всех</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%231d1511%22 stroke=%22%23b8c2ce%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-size=%2230%22 text-anchor=%22middle%22 fill=%22%23e5ebf2%22 font-family=%22serif%22%3E%CE%9B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="silver-corner-flourish">
+        <path d="M2 38 C2 16, 16 2, 38 2 C26 4, 18 12, 16 24 C15 15, 22 9, 31 8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M6 42 C6 24, 18 12, 36 12" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <circle cx="8" cy="8" r="2" fill="currentColor"/>
+      </g>
+      <g id="silver-center-ornament">
+        <path d="M0 10 C12 2, 24 2, 36 10 C48 18, 60 18, 72 10 C60 2, 48 2, 36 10 C24 18, 12 18, 0 10 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="36" cy="10" r="2.5" fill="currentColor"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="showCatalog()">
+        <div class="brand-medallion">Λ</div>
+        <div>
+          <div class="brand-name">Ликеистика</div>
+          <div class="brand-tag">Образование для всех · Открытое научное сообщество</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a class="pill-community" href="https://t.me/likeistika" target="_blank" rel="noopener noreferrer" title="Перейти в Telegram-канал сообщества ликеистов">
+          <span>✈ Сообщество ликеистов</span>
+        </a>
+        <button class="btn-silver" onclick="jumpToTab('volunteer')">Волонтёрам</button>
+        <button class="btn-silver" onclick="jumpToTab('feedback')">Обратная связь</button>
+        <button type="button" class="btn-account" id="account-btn" onclick="openAccount()">
+          <span class="account-avatar" id="account-avatar">◉</span>
+          <span id="account-label">Войти</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="catalog-section">
+      <div class="catalog-layout">
+        <aside class="sidebar-filters" id="sidebar-filters">
+          <div class="sidebar-top-row">
+            <span class="sidebar-main-title">Свод направлений</span>
+            <button type="button" class="btn-clear-all" onclick="clearAllFilters()">Сбросить всё</button>
+          </div>
+
+          <div class="progress-block">
+            <div class="filter-block-title">Мой прогресс</div>
+            <div class="btn-group" id="watched-buttons"></div>
+            <div class="progress-meter" id="progress-meter"></div>
+            <div class="level-scale-hint" id="progress-hint"></div>
+          </div>
+
+          <div>
+            <div class="filter-block-title">Направления наук</div>
+            <div class="directions-list" id="directions-list"></div>
+            <button type="button" class="btn-toggle-dirs" id="toggle-dirs-btn" onclick="toggleDirectionsExpand()">Показать все направления</button>
+          </div>
+
+          <div>
+            <div class="filter-block-title">Год издания / лекции</div>
+            <div class="btn-group" id="year-buttons"></div>
+          </div>
+
+          <div>
+            <div class="filter-block-title">Язык и озвучка</div>
+            <div class="btn-group" id="voice-buttons"></div>
+          </div>
+
+          <div>
+            <div class="filter-block-title">Уровень (A1 — C2)</div>
+            <div class="btn-group" id="level-buttons"></div>
+            <div class="level-scale-hint" id="level-hint">A1 — нулевой уровень · C2 — профессионал</div>
+          </div>
+
+          <div>
+            <div class="filter-block-title">Вуз и источник</div>
+            <div class="btn-group" id="uni-buttons"></div>
+          </div>
+        </aside>
+
+        <div class="catalog-main-col">
+          <section class="hero-portico">
+            <div class="pillar pillar-left">
+              <div class="pillar-cap"></div>
+              <div class="pillar-shaft"></div>
+              <div class="pillar-base"></div>
+            </div>
+            <div class="pillar pillar-right">
+              <div class="pillar-cap"></div>
+              <div class="pillar-shaft"></div>
+              <div class="pillar-base"></div>
+            </div>
+
+            <svg class="filigree-corner filigree-tl" viewBox="0 0 46 46"><use href="#silver-corner-flourish"/></svg>
+            <svg class="filigree-corner filigree-tr" viewBox="0 0 46 46"><use href="#silver-corner-flourish"/></svg>
+            <svg class="filigree-corner filigree-bl" viewBox="0 0 46 46"><use href="#silver-corner-flourish"/></svg>
+            <svg class="filigree-corner filigree-br" viewBox="0 0 46 46"><use href="#silver-corner-flourish"/></svg>
+
+            <div>
+              <h1 class="hero-title" id="hero-heading">Собрание университетских лекций и мудрости наук</h1>
+              <p class="hero-sub" id="hero-subtext">Выберите направление или уровень от A1 до C2 слева — каталог перестроится мгновенно, ещё до ввода поискового запроса.</p>
+            </div>
+            <div class="hero-badge">✦ Образование для всех</div>
+          </section>
+
+          <div class="section-tabs-bar">
+            <div class="section-tabs-group">
+              <button type="button" class="section-tab-btn active" id="tab-btn-videos" onclick="switchMediaTab('videos')">
+                <span>▶ Видеолекции</span>
+                <span class="tab-badge-num" id="tab-count-videos">0</span>
+              </button>
+              <button type="button" class="section-tab-btn" id="tab-btn-files" onclick="switchMediaTab('files')">
+                <span>📚 Файлы · Книги и статьи</span>
+                <span class="tab-badge-num" id="tab-count-files">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-kind-strip" id="doc-kind-strip">
+            <span class="doc-kind-label">Формат материала:</span>
+            <div class="btn-group" id="doc-kind-buttons"></div>
+          </div>
+
+          <div class="search-bar-box">
+            <input type="text" id="q-search" placeholder="Поиск по теме, названию, уровню (A1–C2), автору или главной сути..." oninput="applyFilters()">
+          </div>
+
+          <div id="shelves">
+            <section class="shelf" id="shelf-new">
+              <div class="shelf-head">
+                <div>
+                  <h2 class="shelf-title" id="shelf-new-title">✦ Новые лекции</h2>
+                  <p class="shelf-sub" id="shelf-new-sub">Последние поступления в свод</p>
+                </div>
+                <div class="shelf-nav">
+                  <button type="button" class="shelf-arrow" data-shelf="shelf-new-row" data-dir="-1" aria-label="Назад">‹</button>
+                  <button type="button" class="shelf-arrow" data-shelf="shelf-new-row" data-dir="1" aria-label="Вперёд">›</button>
+                </div>
+              </div>
+              <div class="shelf-row" id="shelf-new-row"></div>
+            </section>
+
+            <section class="shelf shelf-reco" id="shelf-reco">
+              <div class="shelf-head">
+                <div>
+                  <h2 class="shelf-title" id="shelf-reco-title">❖ Рекомендуем вам</h2>
+                  <p class="shelf-sub" id="shelf-reco-sub">Подобрано по вашим просмотрам</p>
+                </div>
+                <div class="shelf-nav">
+                  <button type="button" class="shelf-arrow" data-shelf="shelf-reco-row" data-dir="-1" aria-label="Назад">‹</button>
+                  <button type="button" class="shelf-arrow" data-shelf="shelf-reco-row" data-dir="1" aria-label="Вперёд">›</button>
+                </div>
+              </div>
+              <div class="shelf-row" id="shelf-reco-row"></div>
+            </section>
+          </div>
+
+          <div class="silver-divider">
+            <svg width="72" height="20" viewBox="0 0 72 20"><use href="#silver-center-ornament"/></svg>
+          </div>
+
+          <div class="catalog-meta-bar">
+            <span id="count-label">Показано материалов: <strong>0</strong></span>
+            <span class="sync-badge" id="sync-status">Загрузка базы из Google Таблицы...</span>
+          </div>
+
+          <div class="active-filters-summary" id="active-filters-summary"></div>
+
+          <div class="grid" id="lectures-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="static-section" class="static-page">
+      <div class="static-top">
+        <button class="btn-back" onclick="showCatalog()">← Вернуться в свод</button>
+        <div id="static-chips" class="card-tags"></div>
+      </div>
+
+      <div class="lecture-top-grid">
+        <aside class="sidebar-box">
+          <h3>Смотреть дальше</h3>
+          <div class="related-list" id="related-list"></div>
+        </aside>
+
+        <div class="player-box">
+          <div class="video-ratio">
+            <iframe id="static-frame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="lecture-head-row">
+            <div>
+              <h1 class="lecture-heading" id="static-title"></h1>
+              <div class="lecture-sub" id="static-uni"></div>
+            </div>
+            <button type="button" class="btn-watch" id="static-watch-btn" onclick="toggleWatchedActive('static')">○ Отметить просмотренным</button>
+          </div>
+          <div class="player-tip">
+            <span>Если плеер не воспроизводит ролик локально — откройте видео на YouTube:</span>
+            <a id="static-yt-link" class="btn-silver" href="#" target="_blank" rel="noopener noreferrer">↗ Открыть на YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="silver-divider" style="margin-bottom: 18px;">
+        <svg width="72" height="20" viewBox="0 0 72 20"><use href="#silver-center-ornament"/></svg>
+      </div>
+
+      <div class="notes-portico">
+        <div class="pillar pillar-left" style="left: 0;">
+          <div class="pillar-cap"></div>
+          <div class="pillar-shaft"></div>
+          <div class="pillar-base"></div>
+        </div>
+        <div class="pillar pillar-right" style="right: 0;">
+          <div class="pillar-cap"></div>
+          <div class="pillar-shaft"></div>
+          <div class="pillar-base"></div>
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-card">
+            <h3>✦ Главная суть</h3>
+            <p id="static-essence"></p>
+          </div>
+          <div class="note-card">
+            <h3>📜 Конспект лекции</h3>
+            <ul class="synopsis-items" id="static-synopsis"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="doc-modal-backdrop" id="doc-modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="doc-modal">
+      <div class="doc-modal-top">
+        <div>
+          <div class="doc-modal-title" id="doc-modal-title">Материал</div>
+          <div class="doc-modal-meta" id="doc-modal-meta"></div>
+        </div>
+        <button class="btn-close" onclick="closeDocModal()" title="Закрыть">×</button>
+      </div>
+
+      <div class="card-tags" id="doc-modal-chips"></div>
+
+      <div class="doc-modal-essence">
+        <div style="font-weight: 600; color: var(--silver-bright); margin-bottom: 6px;">✦ Главная суть и аннотация</div>
+        <p id="doc-modal-essence"></p>
+      </div>
+
+      <div>
+        <div style="font-weight: 600; color: var(--silver-bright); margin-bottom: 8px;">📜 Ключевые тезисы и разделы</div>
+        <ul class="synopsis-items" id="doc-modal-synopsis"></ul>
+      </div>
+
+      <div class="doc-modal-actions" id="doc-modal-actions"></div>
+    </div>
+  </div>
+
+  <div class="doc-modal-backdrop" id="auth-backdrop" onclick="handleAuthBackdrop(event)">
+    <div class="doc-modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="doc-modal-top">
+        <div>
+          <div class="doc-modal-title" id="auth-title">Аккаунт ликеиста</div>
+          <div class="doc-modal-meta" id="auth-subtitle">История просмотров и рекомендации — на всех устройствах</div>
+        </div>
+        <button class="btn-close" onclick="closeAccount()" title="Закрыть">×</button>
+      </div>
+
+      <div class="auth-tabs" id="auth-tabs">
+        <button type="button" class="tab-btn active" data-auth-view="login" onclick="setAuthView('login')">Вход</button>
+        <button type="button" class="tab-btn" data-auth-view="signup" onclick="setAuthView('signup')">Регистрация</button>
+      </div>
+
+      <form class="hub-form auth-view" data-view="login" onsubmit="submitLogin(event)">
+        <label class="field-label">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="field-label">Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+        <div class="auth-row">
+          <button type="submit" class="btn-send">Войти</button>
+          <button type="button" class="btn-clear-all" onclick="setAuthView('recover')">Забыли пароль?</button>
+        </div>
+      </form>
+
+      <form class="hub-form auth-view" data-view="signup" onsubmit="submitSignup(event)">
+        <label class="field-label">Имя или никнейм<input type="text" name="name" autocomplete="nickname" required maxlength="60"></label>
+        <label class="field-label">Email<input type="email" name="email" autocomplete="email" required></label>
+        <label class="field-label">Пароль<input type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="Не короче 8 символов"></label>
+        <button type="submit" class="btn-send">Создать аккаунт</button>
+      </form>
+
+      <form class="hub-form auth-view" data-view="recover" onsubmit="submitRecover(event)">
+        <p class="auth-note">Укажите email — мы пришлём ссылку для сброса пароля.</p>
+        <label class="field-label">Email<input type="email" name="email" autocomplete="email" required></label>
+        <div class="auth-row">
+          <button type="submit" class="btn-send">Отправить ссылку</button>
+          <button type="button" class="btn-clear-all" onclick="setAuthView('login')">← Ко входу</button>
+        </div>
+      </form>
+
+      <form class="hub-form auth-view" data-view="reset" onsubmit="submitNewPassword(event)">
+        <p class="auth-note" id="reset-note">Придумайте новый пароль для аккаунта.</p>
+        <label class="field-label">Новый пароль<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+        <button type="submit" class="btn-send">Сохранить пароль</button>
+      </form>
+
+      <div class="auth-view account-view" data-view="account">
+        <div class="account-card">
+          <div class="account-avatar account-avatar-lg" id="account-avatar-lg">◉</div>
+          <div>
+            <div class="account-name" id="account-name"></div>
+            <div class="account-email" id="account-email"></div>
+          </div>
+        </div>
+        <div class="account-stats" id="account-stats"></div>
+        <div class="auth-row">
+          <button type="button" class="btn-send" onclick="showWatchedOnly()">Мои просмотренные</button>
+          <button type="button" class="btn-silver" onclick="submitLogout()">Выйти</button>
+        </div>
+      </div>
+
+      <div class="form-status-msg" id="auth-status" role="status"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" class="toast-action" id="toast-action"></button>
+  </div>
+
+  <div class="floating-window" id="floating-win">
+    <div class="floating-bar" id="floating-bar">
+      <div class="floating-title" id="floating-title">Лекция</div>
+      <div class="floating-actions">
+        <button type="button" class="btn-watch btn-watch-sm" id="floating-watch-btn" onclick="toggleWatchedActive('floating')" title="Отметка о просмотре">○</button>
+        <button type="button" class="btn-expand" onclick="goStaticFromFloating()" title="Открыть полную страницу лекции">↗ Страница</button>
+        <button type="button" class="btn-close" onclick="closeFloating()" title="Закрыть">×</button>
+      </div>
+    </div>
+    <div class="video-ratio">
+      <iframe id="floating-frame" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="floating-meta">
+      <span id="floating-uni"></span>
+      <a id="floating-yt-link" class="yt-watch-link" href="#" target="_blank" rel="noopener noreferrer">На YouTube ↗</a>
+    </div>
+  </div>
+
+  <footer id="footer-hub">
+    <div class="footer-wrap">
+      <div class="hub-panel">
+        <div class="hub-top">
+          <div>
+            <h3>Связь, поддержка и участие ликеистов</h3>
+          </div>
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="feedback" onclick="setTab('feedback')">Обратная связь</button>
+            <button type="button" class="tab-btn" data-tab="support" onclick="setTab('support')">Техподдержка</button>
+            <button type="button" class="tab-btn" data-tab="volunteer" onclick="setTab('volunteer')">Набор в волонтёры</button>
+            <button type="button" class="tab-btn" data-tab="ads" onclick="setTab('ads')">Рекламодателям</button>
+          </div>
+        </div>
+
+        <div class="hub-body">
+          <div class="hub-copy" id="tab-copy"></div>
+          <form class="hub-form" id="hub-form" onsubmit="submitForm(event)">
+            <input type="text" id="hub-name" name="name" placeholder="Ваше имя или никнейм ликеиста" required>
+            <input type="text" id="hub-contact" name="contact" placeholder="Контакт (Email или Telegram)" required>
+            <textarea id="hub-message" name="message" rows="3" placeholder="Сообщение..." required></textarea>
+            <div class="form-status-msg" id="hub-status"></div>
+            <button type="submit" class="btn-send" id="hub-submit-btn">Отправить обращение</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <span>Ликеистика · Миссия: «Образование для всех» · Открытое научное сообщество</span>
+        <span>Свод образовательных лекций, книг и статей мира</span>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

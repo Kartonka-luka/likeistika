@@ -1758,6 +1758,10 @@ footer {
   color: #fff;
 }
 
+.mobile-filters-toggle {
+  display: none;
+}
+
 .card .card-title {
   padding-right: 26px;
 }
@@ -1849,14 +1853,251 @@ footer {
 }
 
 @media (max-width: 640px) {
+  header {
+    padding: 10px 14px;
+  }
+  .header-inner {
+    gap: 10px;
+  }
+  .brand {
+    gap: 9px;
+    min-width: 0;
+  }
+  .brand-medallion {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+  }
+  .brand-name {
+    font-size: 22px;
+    letter-spacing: 0.08em;
+  }
+  .brand-tag {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pill-community {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+  .header-actions .btn-silver {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .btn-account {
+    padding-right: 10px;
+    max-width: 42%;
+    min-height: 40px;
+  }
+  .btn-account #account-label {
+    max-width: 90px;
+  }
+  main {
+    padding: 14px 12px 40px;
+  }
+  .catalog-layout {
+    gap: 14px;
+  }
+  .mobile-filters-toggle {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 12px;
+    border: 1px solid var(--silver-border-strong);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
+    color: var(--silver-bright);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sidebar-filters {
+    display: none;
+    border-radius: 16px;
+    padding: 14px;
+    gap: 16px;
+  }
+  .sidebar-filters.mobile-open {
+    display: flex;
+  }
+  .hero-portico {
+    padding: 22px 18px;
+    border-radius: 16px;
+    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-title {
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1.12;
+  }
+  .hero-sub {
+    font-size: 13px;
+  }
+  .hero-badge {
+    padding: 7px 11px;
+    font-size: 14px;
+  }
+  .section-tabs-bar {
+    padding: 6px;
+    border-radius: 13px;
+  }
+  .section-tabs-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    gap: 5px;
+  }
+  .section-tab-btn {
+    justify-content: center;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 6px;
+    gap: 5px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .tab-badge-num {
+    padding: 2px 6px;
+    font-size: 10px;
+  }
+  .search-bar-box {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .search-bar-box input {
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+  }
+  .thumb-box {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .doc-cover-box {
+    width: 100%;
+    min-width: 0;
+    height: 110px;
+  }
+  .card-content {
+    min-width: 0;
+  }
+  .card-title {
+    font-size: 18px;
+  }
+  .shelf-row {
+    grid-auto-columns: minmax(0, 82vw);
+  }
+  .doc-modal-backdrop {
+    align-items: flex-end;
+    padding: 8px;
+  }
+  .doc-modal {
+    max-height: 92dvh;
+    padding: 18px 16px;
+    border-radius: 18px 18px 12px 12px;
+    gap: 13px;
+  }
+  .doc-modal-title {
+    font-size: 22px;
+  }
+  .auth-tabs {
+    width: 100%;
+  }
+  .auth-tabs .tab-btn {
+    flex: 1;
+    min-height: 42px;
+  }
+  .doc-modal-actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .floating-window {
+    top: auto;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px;
+    width: auto;
+    max-height: 72dvh;
+    border-radius: 14px;
+  }
+  .floating-bar {
+    padding: 9px 10px;
+  }
+  .floating-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .floating-meta {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+  .lecture-top-grid {
+    gap: 12px;
+  }
+  .lecture-heading {
+    font-size: 24px;
+  }
+  .notes-portico {
+    padding: 0;
+  }
+  .note-card,
+  .hub-panel {
+    padding: 16px;
+  }
+  footer {
+    padding: 24px 12px 18px;
+  }
+  .footer-base {
+    flex-direction: column;
+  }
   .account-stats {
     grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .stat-tile {
+    padding: 8px;
+  }
+  .stat-label {
+    font-size: 10px;
   }
   .shelf-nav {
     display: none;
   }
-  .btn-account #account-label {
-    max-width: 110px;
+}
+
+@media (max-width: 380px) {
+  .header-actions .btn-silver {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+  .pill-community {
+    font-size: 10px;
+  }
+  .section-tab-btn {
+    font-size: 10px;
+  }
+  .account-stats {
+    grid-template-columns: 1fr;
   }
 }
 

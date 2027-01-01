@@ -1145,6 +1145,14 @@ function showCatalog() {
   document.getElementById('catalog-section').style.display = 'block';
 }
 
+function toggleMobileFilters() {
+  const sidebar = document.getElementById('sidebar-filters');
+  const button = document.getElementById('mobile-filters-toggle');
+  const isOpen = sidebar.classList.toggle('mobile-open');
+  button.setAttribute('aria-expanded', String(isOpen));
+  button.textContent = isOpen ? 'Скрыть фильтры' : 'Показать фильтры';
+}
+
 /* ───────────────── Account UI ───────────────── */
 
 function updateAccountButton() {
@@ -1430,6 +1438,7 @@ async function submitForm(e) {
 
 Object.assign(window, {
   showCatalog, jumpToTab, setTab, submitForm, clearAllFilters, toggleDirectionsExpand,
+  toggleMobileFilters,
   switchMediaTab, applyFilters, openDocModal, closeDocModal, handleBackdropClick,
   openFloating, closeFloating, goStaticFromFloating, openStatic,
   toggleWatchedById, toggleWatchedActive,

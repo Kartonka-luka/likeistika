@@ -1904,18 +1904,38 @@ footer {
     gap: 14px;
   }
   .mobile-filters-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     width: 100%;
-    min-height: 44px;
+    min-height: 48px;
     margin-bottom: 12px;
     border: 1px solid var(--silver-border-strong);
     border-radius: 12px;
     background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
     color: var(--silver-bright);
-    font: inherit;
+    padding: 0 14px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+  }
+  .mobile-filters-toggle input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--brown-primary);
+    flex: 0 0 20px;
+  }
+  .mobile-filters-hint {
+    margin-left: auto;
+    color: var(--brown-light);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .mobile-filters-toggle:has(input:checked) {
+    border-color: var(--brown-light);
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 0;
   }
   .sidebar-filters {
     display: none;
@@ -1925,6 +1945,8 @@ footer {
   }
   .sidebar-filters.mobile-open {
     display: flex;
+    border-radius: 0 0 16px 16px;
+    margin-bottom: 12px;
   }
   .hero-portico {
     padding: 22px 18px;

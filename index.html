@@ -52,10 +52,12 @@
 
   <main>
     <div id="catalog-section">
-      <button type="button" class="mobile-filters-toggle" id="mobile-filters-toggle"
-        aria-expanded="false" aria-controls="sidebar-filters" onclick="toggleMobileFilters()">
-        Показать фильтры
-      </button>
+      <label class="mobile-filters-toggle" for="mobile-filters-toggle">
+        <input type="checkbox" id="mobile-filters-toggle" aria-controls="sidebar-filters"
+          onchange="toggleMobileFilters()">
+        <span>Фильтры каталога</span>
+        <span class="mobile-filters-hint">Открыть</span>
+      </label>
       <div class="catalog-layout">
         <aside class="sidebar-filters" id="sidebar-filters">
           <div class="sidebar-top-row">

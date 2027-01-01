@@ -1161,10 +1161,11 @@ function showCatalog() {
 
 function toggleMobileFilters() {
   const sidebar = document.getElementById('sidebar-filters');
-  const button = document.getElementById('mobile-filters-toggle');
-  const isOpen = sidebar.classList.toggle('mobile-open');
-  button.setAttribute('aria-expanded', String(isOpen));
-  button.textContent = isOpen ? 'Скрыть фильтры' : 'Показать фильтры';
+  const checkbox = document.getElementById('mobile-filters-toggle');
+  const hint = document.querySelector('.mobile-filters-hint');
+  const isOpen = checkbox.checked;
+  sidebar.classList.toggle('mobile-open', isOpen);
+  hint.textContent = isOpen ? 'Свернуть' : 'Открыть';
 }
 
 /* ───────────────── Account UI ───────────────── */

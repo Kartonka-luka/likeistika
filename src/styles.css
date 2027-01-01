@@ -1906,47 +1906,75 @@ footer {
   .mobile-filters-toggle {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     width: 100%;
-    min-height: 48px;
-    margin-bottom: 12px;
-    border: 1px solid var(--silver-border-strong);
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
+    min-height: 42px;
+    margin-bottom: 10px;
+    border: 1px solid var(--silver-border);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 92% 50%, rgba(212, 221, 232, 0.07), transparent 24%),
+      linear-gradient(135deg, rgba(39, 29, 23, 0.96), rgba(29, 21, 17, 0.96));
     color: var(--silver-bright);
-    padding: 0 14px;
-    font-size: 14px;
+    padding: 7px 12px 7px 10px;
+    font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
   }
   .mobile-filters-toggle input {
-    width: 20px;
-    height: 20px;
+    appearance: none;
+    width: 18px;
+    height: 18px;
     margin: 0;
-    accent-color: var(--brown-primary);
-    flex: 0 0 20px;
+    border: 1px solid var(--silver-border-strong);
+    border-radius: 6px;
+    background: rgba(19, 14, 11, 0.75);
+    flex: 0 0 18px;
+    position: relative;
+  }
+  .mobile-filters-toggle input:checked {
+    background: linear-gradient(135deg, var(--brown-primary), var(--brown-warm));
+    border-color: var(--brown-light);
+  }
+  .mobile-filters-toggle input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
   }
   .mobile-filters-hint {
     margin-left: auto;
     color: var(--brown-light);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
   }
   .mobile-filters-toggle:has(input:checked) {
     border-color: var(--brown-light);
-    border-radius: 12px 12px 0 0;
+    border-radius: 14px 14px 0 0;
     margin-bottom: 0;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
   }
   .sidebar-filters {
     display: none;
-    border-radius: 16px;
-    padding: 14px;
-    gap: 16px;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    padding: 12px 12px 14px;
+    gap: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
   }
   .sidebar-filters.mobile-open {
     display: flex;
-    border-radius: 0 0 16px 16px;
+    border-radius: 0 0 14px 14px;
     margin-bottom: 12px;
+  }
+  .sidebar-filters.mobile-open .sidebar-top-row {
+    padding-top: 2px;
   }
   .hero-portico {
     padding: 22px 18px;

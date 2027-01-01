@@ -47,6 +47,19 @@ const baseDirections = [
   "Менеджмент и бизнес"
 ];
 
+const canonicalDirections = new Map(
+  baseDirections.map((direction) => [direction.toLocaleLowerCase("ru-RU"), direction])
+);
+const directionAliases = new Map([
+  ["лингвистика", "Лингвистика и языки"]
+]);
+
+function normalizeDirection(value) {
+  const direction = String(value || "").trim().replace(/\s+/g, " ");
+  const key = direction.toLocaleLowerCase("ru-RU");
+  return directionAliases.get(key) || canonicalDirections.get(key) || direction;
+}
+
 const fallbackItems = [
   {
     id: "demo-v1",
@@ -362,6 +375,7 @@ let newIds = new Set();
 
 function prepareCatalog(items) {
   items.forEach((item, i) => {
+    item.topic = normalizeDirection(item.topic);
     item.key = itemKeyFor(item);
     if (typeof item.order !== "number") item.order = i;
     if (typeof item.addedAt !== "number") item.addedAt = 0;
@@ -549,7 +563,7 @@ function syncSidebarActiveStates() {
 
 function renderSidebarControls() {
   const tabItems = getItemsForCurrentMediaTab();
-  const allTopics = [...new Set([...baseDirections, ...catalogItems.map(l => l.topic)])];
+  const allTopics = [...new Set([...baseDirections, ...catalogItems.map((item) => normalizeDirection(item.topic))])];
 
   const dirContainer = document.getElementById('directions-list');
   dirContainer.innerHTML = allTopics.map(dir => {
